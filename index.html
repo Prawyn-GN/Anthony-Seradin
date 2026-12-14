@@ -10,19 +10,18 @@
 
 <body>
     <header>
-        <div class="logo"><span aria-hidden="true"></span>Anthony SERADIN<small>Développeur FullStack</small></div>
+        <div class="logo"><span aria-hidden="true"></span>Anthony SERADIN<small>Développeur Devops / Cloud</small></div>
 
         <button id="burger" class="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu">
             <span></span><span></span><span></span>
         </button>
 
         <nav id="menu" aria-label="Navigation principale">
-            <a href="#presentation" data-i18n="nav.presentation">Présentation</a>
-            <a href="#profil" data-i18n="nav.profil">Profil</a>
-            <a href="#competences" data-i18n="nav.skills">Compétences</a>
-            <a href="#projets" data-i18n="nav.projects">Expériences &amp; Projets</a>
-            <a href="#contact" data-i18n="nav.contact">Contact</a>
-            <button id="lang" class="lang" aria-label="Switch to English">EN</button>
+            <a href="#presentation" >Présentation</a>
+            <a href="#profil" >Profil</a>
+            <a href="#competences" >Compétences</a>
+            <a href="#projets" >Expériences &amp; Projets</a>
+            <a href="#contact" >Contact</a>
         </nav>
     </header>
     <main>
@@ -34,10 +33,10 @@
                     <img src="assets/images/photo.jpg" alt="Portrait d’Anthony Séradin" onerror="this.remove()">
                 </div>
                 <div class="intro">
-                    <div class="kicker" data-i18n="hero.kicker">Bienvenue sur mon portfolio</div>
-                    <p class="profil-description" data-i18n="hero.text">Développeur fullstack en reconversion, en recherche d'une alternance à partir
+                    <div class="kicker" >Bienvenue sur mon portfolio</div>
+                    <p class="profil-description" >Développeur DevOps / Cloud en reconversion, en recherche d'une alternance à partir
                         de janvier 2027. Chaque planète de cette galaxie est un de mes projets : cliquez pour l'explorer.</p>
-                    <a class="btn" href="#projets" data-i18n="hero.cta">Découvrir mes projets →</a>
+                    <a class="btn" href="#projets" >Découvrir mes projets →</a>
                 </div>
             </section>
 
@@ -49,19 +48,25 @@
         <section class="s" id="profil">
 
             <section class="s" id="profil">
-                <h2 data-i18n="nav.profil">Profil</h2>
+                <h2>Profil</h2>
                 <div class="softskills">
-                    <h3 data-i18n="soft">Savoir-être</h3>
-                    <ul class="tags">
-                        <li data-i18n="equipe">Esprit d’équipe</li>
-                        <li data-i18n="Responsiveness">Réactivité</li>
-                        <li data-i18n="Initiative">Initiative</li>
-                        <li data-i18n="Adaptability">Adaptabilité</li>
-                        <li data-i18n="Autonomy">Autonomie</li>
-                        <li data-i18n="detail">Rigueur</li>
-                    </ul>
+                    <h3>Savoir-être</h3>
+                    <div class="constellation">
+                        <svg aria-hidden="true" viewBox="0 0 12 2" preserveAspectRatio="none">
+                            <path d="M1 .5 3 1.5 5 .5 7 1.5 9 .5 11 1.5"/>
+                            <path d="M5 .5Q7 .65 9 .5"/>
+                        </svg>
+                        <ul>
+                            <li><span>Esprit d’équipe</span></li>
+                            <li><span>Réactivité</span></li>
+                            <li><span>Initiative</span></li>
+                            <li><span>Adaptabilité</span></li>
+                            <li><span>Autonomie</span></li>
+                            <li><span>Rigueur</span></li>
+                        </ul>
+                    </div>
                 </div>
-                <p data-i18n="about.descript">Fort d'une expérience de plusieurs années en comptabilité et gestion en entreprise et en cabinet,
+                <p>Fort d'une expérience de plusieurs années en comptabilité et gestion en entreprise et en cabinet,
                     j'ai choisi d'orienter ma carrière vers le développement informatique et les nouvelles technologies. 
                     Actuellement en pré-MSC à Epitech Rennes, je suis à la recherche d'une alternance à compter de janvier 2027.
                     Mon parcours m'a permis de développer une grande rigueur, une forte capacité d'adaptation, un esprit
@@ -69,12 +74,28 @@
             </section>
 
             <section class="s" id="competences">
-                <h2 data-i18n="nav.skills">Compétences</h2>
-                <div class="cats" id="skills"></div>
+                <h2>Compétences</h2>
+                <div class="cats" id="skills">
+                    <div class="skill-orbits" aria-hidden="true">
+                        <svg viewBox="0 0 500 320" fill="none" stroke="#847cff">
+                            <path d="M250 6V160" stroke="#49c9ff"/>
+                            <ellipse cx="250" cy="160" rx="257" ry="62" transform="rotate(22 250 160)"/>
+                            <ellipse cx="250" cy="160" rx="257" ry="62" transform="rotate(-22 250 160)"/>
+                            <g fill="white" stroke="#52dfff" stroke-width="2">
+                                <circle cx="250" cy="6" r="4"/>
+                                <circle cx="12" cy="64" r="4"/>
+                                <circle cx="488" cy="64" r="4"/>
+                                <circle cx="12" cy="256" r="4"/>
+                                <circle cx="488" cy="256" r="4"/>
+                            </g>
+                        </svg>
+                        <img src="assets/images/planete_06.png" alt="" width="256" height="256">
+                    </div>
+                </div>
             </section>
 
             <section class="s" id="projets">
-                <h2 data-i18n="nav.projects">Expériences &amp; Projets</h2>
+                <h2 >Expériences &amp; Projets</h2>
                 <div class="filters" id="filters"></div>
                 <div class="plist" id="plist"></div>
             </section>
@@ -82,16 +103,13 @@
             <section class="s" id="contact">
                 <h2>Contact</h2>
                 <p>E-mail : <a href="mailto:anthony.seradin@epitech.eu">anthony.seradin@epitech.eu</a>
-                    <br>LinkedIn : <a href="https://www.linkedin.com/in/anthony-s%C3%A9radin-49a8823a4/">Mon Profil Linkedin</a>
-                    <br>GitHub : <a href="https://github.com/Prawyn-GN">Mon Profil GitHub</a>
-                    <br>CV : <a href="data/CV.pdf" download>Cliquez-ici</a>
+                    <br>LinkedIn : <a href="https://www.linkedin.com/in/anthony-s%C3%A9radin-49a8823a4/">Linkedin</a>
+                    <br>GitHub : <a href="https://github.com/Prawyn-GN">GitHub</a>
+                    <br>CV : <a href="data/CV Anthony Séradin DevOps.pdf" download>Cliquez-ici</a>
                 </p>
             </section>
     </main>
-    <footer>© 2026 Anthony Séradin - Photo by <a
-            href="https://unsplash.com/@cyclens_?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">William
-            Zhang</a> on <a
-            href="https://unsplash.com/photos/blue-and-white-starry-night-sky-hqKPgEVEc-8?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
+    <footer>© 2026 Anthony Séradin
     </footer>
 
 
@@ -100,8 +118,12 @@
         <div id="pc"></div>
     </aside>
 
+    <dialog id="preview" aria-label="Image agrandie">
+        <button type="button" aria-label="Fermer l’image" autofocus>✕</button>
+        <img alt="">
+    </dialog>
+
     <script src="js/utils.js"></script>
-    <script src="js/i18n.js"></script>
     <script src="js/galaxy.js"></script>
     <script src="js/main.js"></script>
 </body>

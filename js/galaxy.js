@@ -5,16 +5,12 @@ for (let i = 0; i < 1000; i++) {
     if (!reduce && i % 4 == 0) c.innerHTML = `<animate attributeName="opacity" values=".15;.8;.15" dur="${3 + Math.random() * 4}s" repeatCount="indefinite"/>`
 }
 
-let raf;
 function initGalaxy(PROJECTS, onSelect) {
     // Galaxie
     const g = $("#galaxy"), C = [500, 350], TILT = -18 * Math.PI / 180, FLAT = .5;
     const rings = Math.floor((PROJECTS.length - 1) / 4);
     const half = 170 + rings * 85 + 160;
     g.setAttribute("viewBox", `${500 - half} ${350 - half * .7} ${half * 2} ${half * 1.4}`);
-    
-    cancelAnimationFrame(raf);
-    g.innerHTML = "";
     const defs = el("defs", {}, g);
     function rg(id, a, b) { const r = el("radialGradient", { id, cx: ".35", cy: ".35" }, defs); el("stop", { offset: "0", "stop-color": a }, r); el("stop", { offset: "1", "stop-color": b }, r) }
     const sh=el("radialGradient",{id:"shade",cx:".35",cy:".35",r:".75"},defs);
@@ -44,15 +40,15 @@ function initGalaxy(PROJECTS, onSelect) {
         }else{
         el("circle",{r:13,fill:`url(#g${i%4})`},b);
         }
-        const t = el("text", { class: "t1", x: 26, y: -2 }, a); t.textContent = L(p.title);
-        const u = el("text", { class: "t2", x: 26, y: 16 }, a); u.textContent = L(p.category) || "";
+        const t = el("text", { class: "t1", x: 26, y: -2 }, a); t.textContent = p.title;
+        const u = el("text", { class: "t2", x: 26, y: 16 }, a); u.textContent = p.category || "";
         const open = () => onSelect(p, a); a.addEventListener("click", open);
         a.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open() } });
         return { a, rx, ry, ph: i * 2.39996, sp: .0002 / (1 + ring * .5) };
     });
     function frame(t) { nodes.forEach(n => { const an = n.ph + (reduce ? 0 : t * n.sp), [x, y] = rot(n.rx * Math.cos(an), n.ry * Math.sin(an)); n.a.setAttribute("transform", `translate(${x} ${y})`) }) }
-    function loop(t) { if (!paused && !document.hidden) frame(t); raf = requestAnimationFrame(loop) }
-    frame(0); if (!reduce) raf = requestAnimationFrame(loop);
+    function loop(t) { if (!paused && !document.hidden) frame(t); requestAnimationFrame(loop) }
+    frame(0); if (!reduce) requestAnimationFrame(loop);
 
 
 }

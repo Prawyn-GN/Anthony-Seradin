@@ -204,15 +204,122 @@ h1 em {
     color: var(--p)
 }
 .softskills {
-    margin-top: 32px;
+    margin: 2rem 0;
+    container-type: inline-size;
+    background:
+        radial-gradient(ellipse at 30% 65%, #652cbb30, transparent 48%),
+        radial-gradient(ellipse at 85% 40%, #4021a635, transparent 35%),
+        radial-gradient(1px 1px at 15% 50%, #c3ccff99, transparent) 0 0 / 59px 71px,
+        radial-gradient(1.5px 1.5px at 70% 20%, #bcaaff88, transparent) 0 0 / 103px 87px;
 }
 
 .softskills h3 {
-    font-size: 1.25rem;
-    letter-spacing: .15em;
-    text-transform: uppercase;
-    color: var(--b);
-    margin: 0 0 8px;
+    font-size: 1.45rem;
+    margin: 0;
+}
+
+.constellation {
+    position: relative;
+    margin: 0 5%;
+    color: #62ddff;
+}
+
+.constellation svg {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: currentColor;
+    pointer-events: none;
+    filter: drop-shadow(0 0 4px #398cff);
+}
+
+.constellation path {
+    vector-effect: non-scaling-stroke;
+}
+
+.constellation ul {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    height: clamp(13rem, 26cqi, 17rem);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.constellation li {
+    position: relative;
+    display: grid;
+    place-items: center;
+    top: -25%;
+}
+
+.constellation li:nth-child(even) { top: 25%; }
+
+.constellation span {
+    position: absolute;
+    color: var(--t);
+    font-size: clamp(1rem, 2.2cqi, 1.25rem);
+    font-weight: 650;
+    line-height: 1.3;
+    white-space: nowrap;
+    bottom: calc(50% + 1.5rem);
+}
+
+.constellation li:nth-child(even) span {
+    bottom: auto;
+    top: calc(50% + 1.5rem);
+}
+
+.constellation li::before {
+    content: "✦";
+    color: white;
+    font: 2rem/1 system-ui, sans-serif;
+    text-shadow: 0 0 4px cyan, 0 0 12px #00cdff, 0 0 24px #008cff;
+}
+
+@container (max-width: 38rem) {
+    .constellation {
+        margin: 0 auto;
+        max-width: 24rem;
+    }
+
+    /* Transpose le tracé dans le même viewBox de 12 × 2. */
+    .constellation path {
+        transform: matrix(0, .166667, 6, 0, 0, 0);
+    }
+
+    .constellation ul {
+        grid-template-columns: 1fr;
+        grid-template-rows: repeat(6, 1fr);
+        height: 22rem;
+    }
+
+    .constellation path + path { display: none; }
+    .constellation li { width: 50%; justify-self: center; }
+    .constellation li:nth-child(odd) { top: 0; left: -25%; }
+    .constellation li:nth-child(even) { top: 0; left: 25%; }
+
+    .constellation li:nth-child(odd) span {
+        bottom: auto;
+        left: calc(50% + 1.5rem);
+    }
+
+    .constellation li:nth-child(even) span {
+        top: auto;
+        right: calc(50% + 1.5rem);
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .constellation li::before { animation: twinkle 3s ease-in-out infinite alternate; }
+    .constellation li:nth-child(even)::before { animation-delay: -2s; }
+    .constellation li:nth-child(3n)::before { animation-delay: -4s; }
+}
+
+@keyframes twinkle {
+    from { opacity: .8; transform: scale(.85); }
+    to { opacity: 1; transform: scale(1.1); }
 }
 
 .btn {
@@ -311,6 +418,52 @@ h2::before {
     margin-bottom: 14px
 }
 
+#pc .zoom {
+    display: block;
+    width: 100%;
+    border: 0;
+    padding: 0;
+    margin-top: 1rem;
+    background: transparent;
+    cursor: zoom-in;
+}
+
+#preview {
+    margin: auto;
+    border: 0;
+    padding: 0;
+    background: transparent;
+}
+
+#preview::backdrop {
+    background: rgb(0 0 0 / 85%);
+}
+
+#preview img {
+    display: block;
+    max-width: 94vw;
+    max-height: 90dvh;
+}
+
+#preview button {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 42px;
+    height: 42px;
+    border: 1px solid white;
+    border-radius: 50%;
+    color: white;
+    background: #101020;
+    cursor: pointer;
+}
+
+#pc img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
 .demo {
     color: var(--o);
     font-size: .82rem
@@ -318,33 +471,142 @@ h2::before {
 
 .cats {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 32px
+    grid-template-columns: 24% 52% 24%;
+    grid-template-areas:
+        "front front front"
+        "back orbits database"
+        "tools orbits other";
+    align-items: center;
+    row-gap: 1rem;
+    background:
+        radial-gradient(ellipse at 68% 68%, #6b25df26, transparent 40%),
+        radial-gradient(ellipse at 30% 45%, #005cff1c, transparent 40%),
+        radial-gradient(1px 1px at 12% 72%, #a9cdff99, transparent) 0 0 / 71px 83px,
+        /* FOND etoile competences */
+        radial-gradient(1.5px 1.5px at 65% 23%, #bcaaff88, transparent) 0 0 / 139px 107px;
 }
 
-.cats h3 {
-    font-size: 1rem;
-    letter-spacing: .15em;
-    text-transform: uppercase;
-    color: var(--b);
-    margin: 0 0 8px
+.skill-orbits {
+    grid-area: orbits;
+    position: relative;
+    aspect-ratio: 500 / 320;
+    width: 100%;
+    background: radial-gradient(circle, #5247ec80, transparent 54%);
 }
 
-.tags {
+.skill-orbits svg {
+    display: block;
+    width: 100%;
+}
+
+.skill-orbits g {
+    filter: drop-shadow(0 0 5px #00d9ff);
+}
+
+.skill-orbits img {
+    position: absolute;
+    width: 48%;
+    height: auto;
+    left: 25%;
+    top: 9%;
+    filter: brightness(1.35) drop-shadow(0 0 10px #5350ff);
+    clip-path: circle(43% at 52% 55%);
+}
+
+.skill-group {
+    text-align: center;
+    line-height: 1.4;
+}
+
+.skill-group.front { grid-area: front; }
+.skill-group.back { grid-area: back; }
+.skill-group.database { grid-area: database; }
+.skill-group.tools { grid-area: tools; }
+.skill-group.other { grid-area: other; }
+
+.skill-group svg {
+    width: 2rem;
+    height: 2rem;
+    color: var(--p);
+}
+
+.skill-group h3 {
+    font-size: clamp(1rem, 2vw, 1.3rem);
+    margin: .25rem 0;
+}
+
+.skill-group ul {
     display: flex;
+    justify-content: center;
     flex-wrap: wrap;
-    gap: 8px;
-    margin: 0;
+    list-style: none;
     padding: 0;
-    list-style: none
+    margin: 0;
+    font-size: 1rem;
+    color: #c2bde0;
 }
 
-.tags li {
-    padding: 3px 12px;
-    border: 1px solid var(--line);
-    border-radius: 99px;
-    font-size: .85rem;
-    background: #677DB7;
+.skill-group li + li::before {
+    content: "·";
+    margin: 0 .4em;
+    color: var(--b);
+}
+
+@media (max-width: 760px) {
+    .cats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-areas:
+            "front front"
+            "orbits orbits"
+            "back database"
+            "tools other";
+        gap: 1.5rem .5rem;
+    }
+
+    .skill-orbits {
+        max-width: 340px;
+        justify-self: center;
+    }
+
+    .skill-group ul { font-size: .9rem; }
+}
+
+.project-tech {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+    gap: .65rem;
+    margin: .75rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.project-tech li {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    padding: .8rem;
+    border: 1px solid #393052;
+    border-radius: 12px;
+    background: linear-gradient(115deg, #211936, #120e24);
+    font-size: .95rem;
+    font-weight: 550;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+.project-tech svg {
+    flex: none;
+    width: 2rem;
+    height: 2rem;
+    padding: .3rem;
+    color: var(--accent);
+    background: color-mix(in srgb, currentColor 10%, transparent);
+    border-radius: 8px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linejoin: round;
+    stroke-linecap: round;
 }
 
 .plist {
