@@ -76,21 +76,25 @@
             <section class="s" id="competences">
                 <h2>Compétences</h2>
                 <div class="cats" id="skills">
-                    <div class="skill-orbits" aria-hidden="true">
-                        <svg viewBox="0 0 500 320" fill="none" stroke="#847cff">
-                            <path d="M250 6V160" stroke="#49c9ff"/>
-                            <ellipse cx="250" cy="160" rx="257" ry="62" transform="rotate(22 250 160)"/>
-                            <ellipse cx="250" cy="160" rx="257" ry="62" transform="rotate(-22 250 160)"/>
-                            <g fill="white" stroke="#52dfff" stroke-width="2">
-                                <circle cx="250" cy="6" r="4"/>
-                                <circle cx="12" cy="64" r="4"/>
-                                <circle cx="488" cy="64" r="4"/>
-                                <circle cx="12" cy="256" r="4"/>
-                                <circle cx="488" cy="256" r="4"/>
-                            </g>
-                        </svg>
-                        <img src="assets/images/planete_06.png" alt="" width="256" height="256">
-                    </div>
+                    <svg class="skill-orbits" aria-hidden="true" viewBox="0 0 500 320" fill="none" stroke="#847cff">
+                        <defs>
+                            <clipPath id="skill-planet">
+                                <circle cx="250" cy="160" r="103"/>
+                            </clipPath>
+                        </defs>
+                        <path d="M250 6V160" stroke="#49c9ff"/>
+                        <ellipse cx="250" cy="160" rx="257" ry="62" transform="rotate(22 250 160)"/>
+                        <ellipse cx="250" cy="160" rx="257" ry="62" transform="rotate(-22 250 160)"/>
+                        <g fill="white" stroke="#52dfff" stroke-width="2">
+                            <circle cx="250" cy="6" r="4"/>
+                            <circle cx="12" cy="64" r="4"/>
+                            <circle cx="488" cy="64" r="4"/>
+                            <circle cx="12" cy="256" r="4"/>
+                            <circle cx="488" cy="256" r="4"/>
+                        </g>
+                        <image href="assets/images/planete_06.png" x="125" y="28" width="240" height="240"
+                               clip-path="url(#skill-planet)"/>
+                    </svg>
                 </div>
             </section>
 
